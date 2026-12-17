@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vina Dhamayanti — Portofolio</title>
+<meta name="description" content="Portofolio Vina Dhamayanti: proyek web dan platform digital, termasuk Polaman Festival Event Ticketing Platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF4F2; --ink:#2A1418; --maroon:#8E1B27; --rose:#E8C8C8; --wine:#3B1620; --muted:#6F5559;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px}
+header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);background:linear-gradient(var(--paper),transparent)}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.25rem;text-decoration:none}
+.logo i{color:var(--maroon)}
+nav{display:flex;gap:clamp(14px,3vw,34px)}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--maroon)}
+#hero{position:relative;min-height:100vh;display:grid;align-items:center;padding:110px clamp(20px,5vw,64px) 60px}
+#stage{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-text{position:relative;z-index:1;max-width:620px;pointer-events:none}
+.hero-text a,.hero-text .btns{pointer-events:auto}
+h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.6rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+h1 em{font-weight:500;color:var(--maroon)}
+.lead{margin:22px 0 30px;font-size:1.15rem;color:var(--muted);max-width:480px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--maroon);color:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--maroon)}
+section.block{padding:clamp(70px,10vw,130px) clamp(20px,5vw,64px);max-width:1180px;margin:auto}
+h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin-bottom:28px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{color:var(--muted);font-size:1.08rem;max-width:56ch}
+.skills{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.skills span{padding:9px 18px;border-radius:999px;background:var(--rose);font-weight:500}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;border-radius:28px;overflow:hidden;background:var(--wine);color:#fff;margin-bottom:28px}
+.feature .pic{background:#fff}
+.feature img{width:100%;height:100%;object-fit:cover;display:block}
+.feature .txt{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.feature h3{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1}
+.feature p{color:#E9D3D3}
+.feature ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.feature li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.9rem}
+.feature .btn{background:#fff;color:var(--maroon);align-self:flex-start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{padding:28px;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(142,27,39,.08);transform-style:preserve-3d;transition:transform .15s ease-out}
+.card h3{font-family:var(--serif);font-size:1.4rem;margin-bottom:8px}
+.card p{color:var(--muted);margin-bottom:14px}
+.card small{color:var(--maroon);font-weight:700}
+#contact{text-align:center}
+#contact p{color:var(--muted);margin:0 auto 26px;max-width:46ch}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.about,.feature{grid-template-columns:1fr}nav a:nth-child(n+4){display:none}#hero{align-items:end}.hero-text{padding-top:44vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#hero">Vina <i>D.</i></a>
+  <nav aria-label="Menu utama">
+    <a href="#about">Tentang</a><a href="#projects">Proyek</a><a href="#contact">Kontak</a>
+  </nav>
+</header>
+
+<section id="hero">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>Membangun produk digital yang <em>terasa hidup.</em></h1>
+    <p class="lead">Saya Vina Dhamayanti. Saya membuat website dan platform yang rapi, cepat, dan mudah dipakai.</p>
+    <div class="btns">
+      <a class="btn" href="#projects">Lihat proyek</a>
+      <a class="btn alt" href="https://github.com/dhamayantivina" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <h2>Tentang saya</h2>
+  <div class="about">
+    <p>Tulis perkenalan singkat di sini: latar belakang, bidang yang kamu tekuni, dan jenis proyek yang paling kamu suka kerjakan. Dua sampai tiga kalimat sudah cukup.</p>
+    <div class="skills" aria-label="Keahlian">
+      <span>HTML &amp; CSS</span><span>JavaScript</span><span>UI Design</span><span>Web Platform</span><span>Git &amp; GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <h2>Proyek</h2>
+  <div id="featured"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="block" id="contact">
+  <h2>Mari berkolaborasi</h2>
+  <p>Punya acara atau ide produk yang ingin diwujudkan? Hubungi saya.</p>
+  <a class="btn" href="mailto:emailkamu@example.com">Kirim email</a>
+</section>
+<footer>© 2026 Vina Dhamayanti</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ====== DATA PROYEK — edit di sini ====== */
+const FEATURED = {
+  title: "Polaman Festival: Event Ticketing Platform",
+  desc: "Platform tiket untuk Pentas Akbar Saletho Live “Luhung Sengkuyung” (24 Oktober 2026, Lapangan Polaman). Pengunjung membeli tiket dari ponsel atau laptop, panitia memeriksa tiket lewat pemindai QR dan memantau penjualan secara langsung.",
+  tags: ["Penjualan tiket online","Pemindai QR code","Dashboard real-time","Transaksi aman","Manajemen event"],
+  image: "Platform_Tiket_Event_Polaman_Festival.png",
+  link: "#"   // ganti dengan link demo / repo proyek
+};
+const PROJECTS = [
+  // Pindahkan proyek dari portofolio lama kamu ke sini:
+  { title:"Nama Proyek Lama 1", desc:"Satu kalimat tentang apa proyek ini dan peran kamu.", meta:"Tahun · Teknologi", link:"#" },
+  { title:"Nama Proyek Lama 2", desc:"Satu kalimat tentang apa proyek ini dan peran kamu.", meta:"Tahun · Teknologi", link:"#" }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('featured').innerHTML =
+ `<article class="feature"><div class="pic"><img src="${esc(FEATURED.image)}" alt="Tampilan platform Polaman Festival di ponsel, laptop, dan pemindai QR" loading="lazy"></div>
+  <div class="txt"><h3>${esc(FEATURED.title)}</h3><p>${esc(FEATURED.desc)}</p>
+  <ul>${FEATURED.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <a class="btn" href="${esc(FEATURED.link)}">Lihat proyek</a></div></article>`;
+document.getElementById('grid').innerHTML = PROJECTS.map(p =>
+ `<a class="card" href="${esc(p.link)}" style="text-decoration:none"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><small>${esc(p.meta)}</small></a>`).join('');
+
+/* Kartu miring mengikuti kursor */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still) document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* ====== Scene 3D: tiket Polaman Festival ====== */
+(function(){
+  const canvas=document.getElementById('stage');
+  if(!window.THREE) return;
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true})}catch(e){return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(40,1,.1,100); cam.position.z=7;
+
+  // tekstur tiket
+  const cv=document.createElement('canvas'); cv.width=1024; cv.height=512;
+  const g=cv.getContext('2d');
+  g.fillStyle='#8E1B27'; g.fillRect(0,0,1024,512);
+  g.fillStyle='rgba(255,255,255,.07)'; g.beginPath(); g.arc(880,60,260,0,7); g.fill();
+  g.fillStyle='#fff'; g.font='700 74px Georgia,serif'; g.fillText('Polaman',60,150);
+  g.font='italic 500 74px Georgia,serif'; g.fillText('Festival',60,235);
+  g.font='500 30px sans-serif'; g.fillStyle='#F2D7D7';
+  g.fillText('Luhung Sengkuyung',60,310); g.fillText('Sabtu, 24 Oktober 2026',60,356); g.fillText('Lapangan Polaman',60,402);
+  g.fillStyle='#fff'; g.fillRect(724,120,240,240);
+  g.fillStyle='#2A1418'; let s=7;
+  const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let y=0;y<12;y++)for(let x=0;x<12;x++){const finder=(x<3&&y<3)||(x>8&&y<3)||(x<3&&y>8);
+    if(finder?!((x%2==1)&&(y%2==1)&&false):rnd()>.5) g.fillRect(734+x*18.8,130+y*18.8,17,17);}
+  g.fillStyle='#fff'; g.font='700 26px sans-serif'; g.fillText('Rp 10.000',724,420);
+  const tex=new THREE.CanvasTexture(cv); tex.anisotropy=8;
+  const edge=new THREE.MeshStandardMaterial({color:0x5E0F18,roughness:.5});
+  const face=new THREE.MeshStandardMaterial({map:tex,roughness:.35,metalness:.1});
+  const ticket=new THREE.Mesh(new THREE.BoxGeometry(3.6,1.8,.1),[edge,edge,edge,edge,face,face]);
+  scene.add(ticket);
+
+  // bentuk melayang
+  const mats=[0x8E1B27,0xE8C8C8,0x3B1620].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.4}));
+  const geos=[new THREE.IcosahedronGeometry(.3,0),new THREE.TorusGeometry(.28,.1,12,28),new THREE.OctahedronGeometry(.32)];
+  const bits=[];
+  for(let i=0;i<14;i++){
+    const m=new THREE.Mesh(geos[i%3],mats[i%3]);
+    m.position.set((Math.random()-.5)*9,(Math.random()-.5)*5,-1-Math.random()*3);
+    m.userData={sp:.2+Math.random()*.5,ph:Math.random()*6};
+    scene.add(m);bits.push(m);
+  }
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  const key=new THREE.DirectionalLight(0xffffff,.9); key.position.set(3,4,5); scene.add(key);
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function fit(){
+    const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false);
+    cam.aspect=w/h; cam.updateProjectionMatrix();
+    const wide=w>800; ticket.position.set(wide?2.2:0,wide?0:1.6,0); ticket.scale.setScalar(wide?1:.7);
+  }
+  addEventListener('resize',fit); fit();
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=clock.getElapsedTime();
+    if(!still){
+      ticket.rotation.y+=((mx*.9-.25)-ticket.rotation.y)*.06;
+      ticket.rotation.x+=((my*.5)-ticket.rotation.x)*.06;
+      ticket.position.y=(innerWidth>800?0:1.6)+Math.sin(t*.9)*.12;
+      bits.forEach(m=>{m.rotation.x=t*m.userData.sp;m.rotation.y=t*m.userData.sp*.8;
+        m.position.y+=Math.sin(t*m.userData.sp+m.userData.ph)*.002});
+    } else {ticket.rotation.y=-.25}
+    renderer.render(scene,cam);
+    if(!still) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
